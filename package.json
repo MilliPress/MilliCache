@@ -4,23 +4,23 @@
   "author": "Philipp Wellmer <hello@millipress.com>",
   "license": "GPL-2.0-or-later",
   "devDependencies": {
-    "@playwright/test": "^1.63.0",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^20.17.10",
-    "@wordpress/e2e-test-utils-playwright": "2.1.0",
-    "@wordpress/env": "^11.16.0",
-    "@wordpress/scripts": "^36.0.0",
-    "dotenv": "^18.0.4"
+    "@wordpress/e2e-test-utils-playwright": "3.3.0",
+    "@wordpress/env": "^12.2.0",
+    "@wordpress/scripts": "^37.2.0",
+    "dotenv": "^18.0.10"
   },
   "dependencies": {
-    "@wordpress/api-fetch": "^7.56.0",
-    "@wordpress/commands": "^1.56.0",
-    "@wordpress/components": "^41.0.0",
-    "@wordpress/data": "^10.52.0",
-    "@wordpress/element": "^8.0.1",
-    "@wordpress/hooks": "^4.52.0",
-    "@wordpress/i18n": "^6.11.0",
-    "@wordpress/icons": "^17.0.0",
-    "@wordpress/primitives": "^4.52.0"
+    "@wordpress/api-fetch": "^8.2.0",
+    "@wordpress/commands": "^2.2.0",
+    "@wordpress/components": "^45.0.0",
+    "@wordpress/data": "^11.2.0",
+    "@wordpress/element": "^10.2.0",
+    "@wordpress/hooks": "^5.2.0",
+    "@wordpress/i18n": "^7.2.0",
+    "@wordpress/icons": "^21.0.0",
+    "@wordpress/primitives": "^5.2.0"
   },
   "scripts": {
     "build": "wp-scripts build",
