@@ -41,5 +41,8 @@
     "env:e2e": "playwright install chromium && npx playwright test step --workers=1",
     "env:e2e:performance": "playwright install chromium && npx playwright test performance --workers=1",
     "env:e2e:performance:results": "node tests/e2e/performance/results.js"
+  },
+  "overrides": {
+    "websocket-driver": "^0.8.0"
   }
 }
