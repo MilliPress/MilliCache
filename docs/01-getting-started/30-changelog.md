@@ -6,6 +6,30 @@ menu_order: 30
 
 # Changelog
 
+## [1.8.4](https://github.com/MilliPress/MilliCache/compare/v1.8.3...v1.8.4) (2026-12-09)
+
+<!-- mc:auto sha=64a32ede9af5 -->
+The main fix in this release closes a cache-busting edge case: the first time an administrator opens the WordPress dashboard on a fresh install, WordPress writes an empty global styles record, which previously invalidated the cache for every visitor at that moment. That flush no longer happens.
+
+Two reliability improvements land alongside it. Scheduled tasks, WP-CLI processes, and sites on non-standard ports or internationalised domains now consistently read the correct per-host configuration, so cache clears and edge purges that previously ran against default settings actually take effect. The `wp millicache config set` and `config import` commands now reject values that do not match their field's expected format rather than silently saving them.
+<!-- /mc:auto -->
+
+### Features
+
+* **adminbar:** show the cache state in a new toolbar icon that matches the WordPress 7.2 toolbar ([b66da47](https://github.com/MilliPress/MilliCache/commit/b66da4747ebf80a369a15657ac987c579b8fb132))
+
+
+### Bug Fixes
+
+* **cache:** keep the cache when WordPress creates its empty global styles on the first dashboard visit ([e223ccc](https://github.com/MilliPress/MilliCache/commit/e223ccc622907dc42396174e083bb6cf4743eb05))
+* **release:** install the dist from the locked dependency set ([#212](https://github.com/MilliPress/MilliCache/issues/212)) ([de11d93](https://github.com/MilliPress/MilliCache/commit/de11d93313bff21ecd84fdf2e46c3c9e684b81a6))
+
+
+### Dependencies
+
+* **millibase:** update MilliBase to 2.11.1 so every process loads the per-host settings ([fe2e6ee](https://github.com/MilliPress/MilliCache/commit/fe2e6ee6d455938311dcb341a85c7ae05d54e55e))
+* **millibase:** update MilliBase to 2.11.3 for a clean settings screen on WordPress 7.2 ([21a655e](https://github.com/MilliPress/MilliCache/commit/21a655ec57cba482f34be4c7c4a0fdfd96696580))
+
 ## [1.8.3](https://github.com/MilliPress/MilliCache/compare/v1.8.2...v1.8.3) (2026-11-09)
 
 <!-- mc:auto sha=3df578a27206 -->
