@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MilliCache 1.7.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/MilliCache\n"
-"POT-Creation-Date: 2026-11-09T13:39:32+00:00\n"
+"POT-Creation-Date: 2026-12-09T19:46:20+00:00\n"
 "PO-Revision-Date: 2026-09-10 11:48+0000\n"
 "Last-Translator: Philipp Wellmer <philipp@millipress.com>\n"
 "Language-Team: French (France) <https://translate.millipress.com/projects/"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 
 #. Plugin Name of the plugin
-#: millicache.php src/Admin/Adminbar.php:161 src/Admin/SiteHealth.php:103
+#: millicache.php:10 src/Admin/Adminbar.php:161 src/Admin/SiteHealth.php:103
 #: src/Admin/SiteHealth.php:395 src/Base/Network.php:161
 #: src/Base/Network.php:162 src/Base/Site.php:158 src/Base/Site.php:159
 #: src/Base/Site.php:162
@@ -26,12 +26,12 @@ msgid "MilliCache"
 msgstr "MilliCache"
 
 #. Plugin URI of the plugin
-#: millicache.php
+#: millicache.php:11
 msgid "https://www.millipress.com/millicache"
 msgstr ""
 
 #. Description of the plugin
-#: millicache.php
+#: millicache.php:12
 msgid ""
 "The most flexible Full Page Cache for scaling WordPress sites. Enterprise-"
 "grade in-memory store with Redis, ValKey, Dragonfly, KeyDB, or any "
@@ -42,12 +42,12 @@ msgstr ""
 "ValKey, Dragonfly, KeyDB ou toute autre alternative."
 
 #. Author of the plugin
-#: millicache.php
+#: millicache.php:20
 msgid "MilliPress Team"
 msgstr "MilliPress Team"
 
 #. Author URI of the plugin
-#: millicache.php
+#: millicache.php:21
 msgid "https://www.millipress.com/"
 msgstr ""
 
@@ -74,20 +74,20 @@ msgid "Cache"
 msgstr "Cache"
 
 #. translators: %s: Target name
-#: src/Admin/Adminbar.php:189 src/Admin/Adminbar.php:228
+#: src/Admin/Adminbar.php:190 src/Admin/Adminbar.php:229
 #, php-format
 msgid "Clear %s Cache"
 msgstr "Vider le cache : %s"
 
-#: src/Admin/Adminbar.php:200
+#: src/Admin/Adminbar.php:201
 msgid "Clear Current View Cache"
 msgstr "Vider le cache de la vue actuelle"
 
-#: src/Admin/Adminbar.php:229
+#: src/Admin/Adminbar.php:230
 msgid "Network"
 msgstr "Réseau"
 
-#: src/Admin/Adminbar.php:229
+#: src/Admin/Adminbar.php:230
 msgid "Website"
 msgstr "Site"
 
@@ -147,13 +147,11 @@ msgstr ""
 "La CLI interactive n’est pas disponible pour les topologies Sentinel. "
 "Connectez redis-cli directement à un nœud de données précis."
 
-#. translators: %1$d is the database number, %2$s is the socket path.
 #: src/Admin/CLI/StorageCLI.php:93
 #, php-format
 msgid "Connecting to database %1$d at %2$s..."
 msgstr "Connexion à la base de données %1$d sur %2$s..."
 
-#. translators: %1$d is the database number, %2$s is the host, %3$d is the port.
 #: src/Admin/CLI/StorageCLI.php:95
 #, php-format
 msgid "Connecting to database %1$d at %2$s:%3$d..."
@@ -1160,18 +1158,18 @@ msgid "Uncached requests"
 msgstr "Requêtes non mises en cache"
 
 #. translators: %1$s is the number of pages, %2$s is singular or plural "page", %3$s is the cache size.
-#: src/Admin/Utils.php:223 assets/js/adminbar.js:337 build/adminbar.js:3
+#: src/Admin/Utils.php:223 assets/js/adminbar.js:364 build/adminbar.js:3
 #, php-format
 msgid "%1$s %2$s (%3$s)"
 msgstr "%1$s %2$s (%3$s)"
 
-#: src/Admin/Utils.php:225 assets/js/adminbar.js:339 build/adminbar.js:3
+#: src/Admin/Utils.php:225 assets/js/adminbar.js:366 build/adminbar.js:3
 msgid "page"
 msgid_plural "pages"
 msgstr[0] "page"
 msgstr[1] "pages"
 
-#: src/Admin/Utils.php:230 assets/js/adminbar.js:344 build/adminbar.js:3
+#: src/Admin/Utils.php:230 assets/js/adminbar.js:371 build/adminbar.js:3
 msgid "No cached pages"
 msgstr "Aucune page en cache"
 
@@ -1203,7 +1201,6 @@ msgstr "État du cache du réseau"
 msgid "Cache Status"
 msgstr "État du cache"
 
-#. translators: An AI reads this to decide when to call this operation. Keep `issues` and the status words verbatim; they are literal response values the AI checks for.
 #: src/Base/Abilities.php:69
 msgid ""
 "Report whether the network cache is working: overall health, storage "
@@ -1217,7 +1214,6 @@ msgstr ""
 "cache. La liste `issues` ne contient que les vérifications qui requièrent "
 "une attention ; une liste vide signifie que tout est passé."
 
-#. translators: An AI reads this to decide when to call this operation. Keep `issues` and the status words verbatim; they are literal response values the AI checks for.
 #: src/Base/Abilities.php:71
 msgid ""
 "Report whether the cache is working: overall health, storage connectivity, "
@@ -1294,7 +1290,6 @@ msgstr "Vider le cache du réseau"
 msgid "Clear Cache"
 msgstr "Vider le cache"
 
-#. translators: An AI reads this to decide when to call this destructive operation. Keep `scope`, `targets`, `all` and `expire` verbatim; they are literal API field and value names.
 #: src/Base/Abilities.php:286
 msgid ""
 "Clear cached pages across every site in the network. Set `scope` to `all` to "
@@ -1309,7 +1304,6 @@ msgstr ""
 "à l’une d’elles est vidé. Définissez `expire` pour régénérer les pages en "
 "arrière-plan au lieu de les supprimer purement et simplement."
 
-#. translators: An AI reads this to decide when to call this destructive operation. Keep `scope`, `targets`, `all` and `expire` verbatim; they are literal API field and value names.
 #: src/Base/Abilities.php:288
 msgid ""
 "Clear cached pages for this site. Set `scope` to `all` to clear everything, "
@@ -1573,87 +1567,87 @@ msgstr "Retire de la réponse un Flag précédemment associé."
 msgid "The flag identifier to remove from the response."
 msgstr "L’identifiant du Flag à retirer de la réponse."
 
-#: assets/js/adminbar.js:135 build/adminbar.js:3
+#: assets/js/adminbar.js:127 build/adminbar.js:3
 msgid "Enter flag patterns to clear, e.g. \"5:*\" or \"*:posts\"…"
 msgstr "Saisissez les motifs de Flags à vider, par ex. « 5:* » ou « *:posts »…"
 
-#: assets/js/adminbar.js:139 build/adminbar.js:3
+#: assets/js/adminbar.js:131 build/adminbar.js:3
 msgid "Enter the flags, post IDs or URLs you want to clear…"
 msgstr ""
 "Saisissez les Flags, IDs de publication ou URL dont vous souhaitez vider le "
 "cache…"
 
-#: assets/js/adminbar.js:187 build/adminbar.js:3
+#: assets/js/adminbar.js:179 build/adminbar.js:3
 msgid "Click again to confirm"
 msgstr "Cliquer de nouveau pour confirmer"
 
 #. translators: %s: post IDs typed into the command palette.
-#: assets/js/commands.js:117 build/commands.js:2
+#: assets/js/commands.js:109 build/commands.js:2
 msgid "MilliCache: Expire cache for post %s"
 msgid_plural "MilliCache: Expire cache for posts %s"
 msgstr[0] "MilliCache: Faire expirer le cache de la publication %s"
 msgstr[1] "MilliCache: Faire expirer le cache des publications %s"
 
 #. translators: %s: URLs typed into the command palette.
-#: assets/js/commands.js:128 build/commands.js:3
+#: assets/js/commands.js:120 build/commands.js:3
 msgid "MilliCache: Expire cache for URL %s"
 msgid_plural "MilliCache: Expire cache for URLs %s"
 msgstr[0] "MilliCache: Faire expirer le cache de l’URL %s"
 msgstr[1] "MilliCache: Faire expirer le cache des URL %s"
 
 #. translators: %s: cache flags typed into the command palette.
-#: assets/js/commands.js:139 build/commands.js:4
+#: assets/js/commands.js:131 build/commands.js:4
 msgid "MilliCache: Expire cache for flag %s"
 msgid_plural "MilliCache: Expire cache for flags %s"
 msgstr[0] "MilliCache: Faire expirer le cache du Flag %s"
 msgstr[1] "MilliCache: Faire expirer le cache des Flags %s"
 
 #. translators: %s: cache flags, post IDs or URLs typed into the command palette.
-#: assets/js/commands.js:150 assets/js/commands.js:270 build/commands.js:5
+#: assets/js/commands.js:142 assets/js/commands.js:262 build/commands.js:5
 #: build/commands.js:11
 msgid "MilliCache: Expire cache for %s"
 msgstr "MilliCache: Faire expirer le cache de %s"
 
 #. translators: %s: post IDs typed into the command palette.
-#: assets/js/commands.js:160 build/commands.js:6
+#: assets/js/commands.js:152 build/commands.js:6
 msgid "MilliCache: Clear cache for post %s"
 msgid_plural "MilliCache: Clear cache for posts %s"
 msgstr[0] "MilliCache: Vider le cache de la publication %s"
 msgstr[1] "MilliCache: Vider le cache des publications %s"
 
 #. translators: %s: URLs typed into the command palette.
-#: assets/js/commands.js:171 build/commands.js:7
+#: assets/js/commands.js:163 build/commands.js:7
 msgid "MilliCache: Clear cache for URL %s"
 msgid_plural "MilliCache: Clear cache for URLs %s"
 msgstr[0] "MilliCache: Vider le cache de l’URL %s"
 msgstr[1] "MilliCache: Vider le cache des URL %s"
 
 #. translators: %s: cache flags typed into the command palette.
-#: assets/js/commands.js:182 build/commands.js:8
+#: assets/js/commands.js:174 build/commands.js:8
 msgid "MilliCache: Clear cache for flag %s"
 msgid_plural "MilliCache: Clear cache for flags %s"
 msgstr[0] "MilliCache: Vider le cache du Flag %s"
 msgstr[1] "MilliCache: Vider le cache des Flags %s"
 
 #. translators: %s: cache flags, post IDs or URLs typed into the command palette.
-#: assets/js/commands.js:193 assets/js/commands.js:265 build/commands.js:9
+#: assets/js/commands.js:185 assets/js/commands.js:257 build/commands.js:9
 #: build/commands.js:10
 msgid "MilliCache: Clear cache for %s"
 msgstr "MilliCache: Vider le cache de %s"
 
-#: assets/js/commands.js:204 build/commands.js:9
+#: assets/js/commands.js:196 build/commands.js:9
 msgid "MilliCache: Clear network cache"
 msgstr "MilliCache: Vider le cache du réseau"
 
-#: assets/js/commands.js:205 build/commands.js:9
+#: assets/js/commands.js:197 build/commands.js:9
 msgid "MilliCache: Clear website cache"
 msgstr "MilliCache: Vider le cache du site"
 
-#: assets/js/commands.js:221 build/commands.js:9
+#: assets/js/commands.js:213 build/commands.js:9
 msgid "MilliCache: Expire network cache"
 msgstr "MilliCache: Faire expirer le cache du réseau"
 
-#: assets/js/commands.js:222 build/commands.js:9
+#: assets/js/commands.js:214 build/commands.js:9
 msgid "MilliCache: Expire website cache"
 msgstr "MilliCache: Faire expirer le cache du site"
 
@@ -1796,15 +1790,14 @@ msgstr "Ouvrir toutes les vérifications d’état et les infos de débogage"
 msgid "Open the full check list and debug snapshot"
 msgstr "Ouvrir la liste complète des vérifications et l’instantané de débogage"
 
-#: assets/js/shared/adminbar-feedback.js:46 build/adminbar.js:1
-#: build/commands.js:1
-msgid "Cleared!"
-msgstr "Vidé !"
-
 #: assets/js/shared/adminbar-feedback.js:47 build/adminbar.js:1
 #: build/commands.js:1
 msgid "Error"
 msgstr "Erreur"
+
+#: build/adminbar.js:1 build/commands.js:1
+msgid "Cleared!"
+msgstr "Vidé !"
 
 #~ msgid "Clear all cache entries for the current site."
 #~ msgstr "Supprime toutes les entrées de cache du site actuel."
