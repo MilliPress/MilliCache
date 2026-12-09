@@ -8,6 +8,11 @@ menu_order: 30
 
 ## [1.8.4](https://github.com/MilliPress/MilliCache/compare/v1.8.3...v1.8.4) (2026-12-09)
 
+<!-- mc:auto sha=64a32ede9af5 -->
+The main fix in this release closes a cache-busting edge case: the first time an administrator opens the WordPress dashboard on a fresh install, WordPress writes an empty global styles record, which previously invalidated the cache for every visitor at that moment. That flush no longer happens.
+
+Two reliability improvements land alongside it. Scheduled tasks, WP-CLI processes, and sites on non-standard ports or internationalised domains now consistently read the correct per-host configuration, so cache clears and edge purges that previously ran against default settings actually take effect. The `wp millicache config set` and `config import` commands now reject values that do not match their field's expected format rather than silently saving them.
+<!-- /mc:auto -->
 
 ### Features
 
