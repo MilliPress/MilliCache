@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T19:46:20+00:00\n"
-"Project-Id-Version: MilliCache 1.8.3\n"
+"POT-Creation-Date: 2026-12-09T19:50:10+00:00\n"
+"Project-Id-Version: MilliCache 1.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/MilliCache\n"
 "X-Domain: millicache\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -1512,9 +1512,4 @@ msgstr ""
 #: build/adminbar.js:1
 #: build/commands.js:1
 msgid "Error"
-msgstr ""
-
-#: build/adminbar.js:1
-#: build/commands.js:1
-msgid "Cleared!"
 msgstr ""
