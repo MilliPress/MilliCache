@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MilliCache 1.7.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/MilliCache\n"
-"POT-Creation-Date: 2026-12-09T19:46:20+00:00\n"
+"POT-Creation-Date: 2026-12-09T19:50:10+00:00\n"
 "PO-Revision-Date: 2026-09-10 11:48+0000\n"
 "Last-Translator: Philipp Wellmer <philipp@millipress.com>\n"
 "Language-Team: French (France) <https://translate.millipress.com/projects/"
@@ -1795,9 +1795,8 @@ msgstr "Ouvrir la liste complète des vérifications et l’instantané de débo
 msgid "Error"
 msgstr "Erreur"
 
-#: build/adminbar.js:1 build/commands.js:1
-msgid "Cleared!"
-msgstr "Vidé !"
+#~ msgid "Cleared!"
+#~ msgstr "Vidé !"
 
 #~ msgid "Clear all cache entries for the current site."
 #~ msgstr "Supprime toutes les entrées de cache du site actuel."
