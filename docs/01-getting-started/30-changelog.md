@@ -6,6 +6,29 @@ menu_order: 30
 
 # Changelog
 
+## [1.9.0](https://github.com/MilliPress/MilliCache/compare/v1.8.3...v1.9.0) (2026-12-09)
+
+<!-- mc:auto sha=dfdbecd68c03 -->
+The headline change is a redesigned toolbar icon that reflects the cache's live state. The icon — a storage cylinder with a small badge — shows a bolt while the cache is running, a warning when something needs attention, and an error mark when no pages can be cached. Hovering over a clear action swaps the badge to a minus, and once the cache is cleared it switches to a check. The clear actions in the submenu are plain links again, so they inherit the correct colours from WordPress 7.2 and your chosen admin colour scheme. The Clear and Expire commands in the Command Palette also gain icons from the same family, and add-ons can use them for their own commands.
+
+Three fixes ship alongside that. Scheduler, cron, and other CLI processes that run outside a web request now correctly load the per-host settings — previously they booted on defaults, which made cache clears and edge purges silent no-ops. The settings screen no longer uses the Animate component that WordPress 7.2 deprecates, so the browser console is quiet again. And `wp millicache config set` and `config import` now reject values that do not match their field's pattern rather than saving them silently.
+<!-- /mc:auto -->
+
+### Features
+
+* **adminbar:** show the cache state in a new toolbar icon that matches the WordPress 7.2 toolbar ([b66da47](https://github.com/MilliPress/MilliCache/commit/b66da4747ebf80a369a15657ac987c579b8fb132))
+
+
+### Bug Fixes
+
+* **release:** install the dist from the locked dependency set ([#212](https://github.com/MilliPress/MilliCache/issues/212)) ([de11d93](https://github.com/MilliPress/MilliCache/commit/de11d93313bff21ecd84fdf2e46c3c9e684b81a6))
+
+
+### Dependencies
+
+* **millibase:** update MilliBase to 2.11.1 so every process loads the per-host settings ([fe2e6ee](https://github.com/MilliPress/MilliCache/commit/fe2e6ee6d455938311dcb341a85c7ae05d54e55e))
+* **millibase:** update MilliBase to 2.11.3 for a clean settings screen on WordPress 7.2 ([21a655e](https://github.com/MilliPress/MilliCache/commit/21a655ec57cba482f34be4c7c4a0fdfd96696580))
+
 ## [1.8.3](https://github.com/MilliPress/MilliCache/compare/v1.8.2...v1.8.3) (2026-11-09)
 
 <!-- mc:auto sha=3df578a27206 -->
