@@ -404,7 +404,7 @@ final class MilliCache {
 			'millicache_settings_clear_site_hooks',
 			array(
 				'save_post_wp_template_part' => 10,
-				'save_post_wp_global_styles' => 10,
+				'edit_post_wp_global_styles' => 10,
 				'customize_save_after' => 10,
 				'wp_update_nav_menu' => 10,
 				'switch_theme' => 10,
