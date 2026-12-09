@@ -156,10 +156,11 @@ final class Adminbar {
 			array(
 				'id'     => 'millicache',
 				'parent' => 'top-secondary',
-				'title'  => '<span class="ab-icon dashicons"></span><span class="ab-label">' . __( 'Cache', 'millicache' ) . '</span>',
+				'title'  => '<span class="ab-icon millicache-icon" aria-hidden="true"></span><span class="ab-label">' . __( 'Cache', 'millicache' ) . '</span>',
 				'meta'   => array(
 					'title'    => esc_html__( 'MilliCache', 'millicache' ),
 					'tabindex' => 0,
+					'class'    => 'is-status-' . $this->get_status(),
 				),
 			)
 		);
@@ -255,5 +256,27 @@ final class Adminbar {
 				)
 			);
 		}
+	}
+
+	/**
+	 * Whether the page cache can work at all, from checks cheap enough for
+	 * every page load. The toolbar script refines this from the full status
+	 * once the menu is opened.
+	 *
+	 * @since 1.9.0
+	 * @access private
+	 *
+	 * @return string 'ok' or 'error'.
+	 */
+	private function get_status(): string {
+		if ( ! defined( 'WP_CACHE' ) || ! WP_CACHE ) {
+			return 'error';
+		}
+
+		if ( ! file_exists( WP_CONTENT_DIR . '/advanced-cache.php' ) ) {
+			return 'error';
+		}
+
+		return Engine::instance()->storage()->ping() ? 'ok' : 'error';
 	}
 }

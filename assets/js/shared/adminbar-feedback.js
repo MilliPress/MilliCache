@@ -2,10 +2,11 @@
 
 import { __ } from '@wordpress/i18n';
 
-// How long the "Cleared!" / "Error" label swap stays visible.
+// How long the check badge and the "Error" label stay visible.
 const FEEDBACK_TIMEOUT_MS = 2000;
 
 let feedbackTimeout = null;
+let doneIconTimeout = null;
 
 // The snackbar root is created lazily on the first result.
 let snackbarRoot = null;
@@ -14,8 +15,8 @@ let snackbarNoticeId = 0;
 
 /**
  * Surface a clear result: a snackbar toast where the palette environment
- * provides `wp.components` (wp-admin on WP 7+), the admin bar label swap
- * everywhere else (front end, WP < 7).
+ * provides `wp.components` (wp-admin on WP 7+); everywhere else (front end,
+ * WP < 7) the check badge for a success and a label swap for an error.
  *
  * @param {string} message Result message.
  * @param {string} type    'success' or 'error'.
@@ -24,7 +25,10 @@ export function showAdminbarFeedback( message, type ) {
 	// eslint-disable-next-line no-console
 	console.log( `${ type }: ${ message }` );
 
-	if ( maybeShowSnackbar( message, type ) ) {
+	showDoneIcon( type );
+
+	// Without a snackbar, the check badge alone confirms a success.
+	if ( maybeShowSnackbar( message, type ) || 'success' === type ) {
 		return;
 	}
 
@@ -40,17 +44,28 @@ export function showAdminbarFeedback( message, type ) {
 	}
 
 	clearTimeout( feedbackTimeout );
-	label.classList.remove( 'is-success', 'is-error' );
-	label.textContent =
-		'success' === type
-			? __( 'Cleared!', 'millicache' )
-			: __( 'Error', 'millicache' );
-	label.classList.add( 'success' === type ? 'is-success' : 'is-error' );
+	label.textContent = __( 'Error', 'millicache' );
+	label.classList.add( 'is-error' );
 
 	feedbackTimeout = setTimeout( () => {
 		label.textContent = label.dataset.originalLabel;
-		label.classList.remove( 'is-success', 'is-error' );
+		label.classList.remove( 'is-error' );
 	}, FEEDBACK_TIMEOUT_MS );
+}
+
+// Swap the toolbar icon to its check badge for a moment after a success.
+function showDoneIcon( type ) {
+	const adminbar = document.getElementById( 'wp-admin-bar-millicache' );
+	if ( ! adminbar || 'success' !== type ) {
+		return;
+	}
+
+	clearTimeout( doneIconTimeout );
+	adminbar.classList.add( 'is-done' );
+	doneIconTimeout = setTimeout(
+		() => adminbar.classList.remove( 'is-done' ),
+		FEEDBACK_TIMEOUT_MS
+	);
 }
 
 /**

@@ -67,53 +67,45 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		} );
 	}
 
-	// Replace admin bar links with buttons for correct semantics.
+	// Clear actions stay links so core and admin colour scheme styles apply;
+	// the click is handled here and the href remains the no-JS fallback.
 	adminbar.querySelectorAll( 'a.ab-item' ).forEach( ( link ) => {
 		const url = new URL( link.href, window.location.origin );
 
-		// Check for millicache action
-		const millicacheAction = url.searchParams.get( '_millicache' );
-		if ( ! millicacheAction ) {
+		const action = url.searchParams.get( '_millicache' );
+		if ( ! action ) {
 			return;
 		}
 
-		// Create the button to replace the link
-		const button = document.createElement( 'button' );
-		button.className = 'ab-item';
-		button.innerHTML = link.innerHTML;
-		button.dataset.action = millicacheAction;
-		button.dataset.targets = url.searchParams.get( '_targets' ) || '';
+		const targets = url.searchParams.get( '_targets' ) || '';
 
-		link.parentNode.replaceChild( button, link );
-	} );
+		link.addEventListener( 'click', ( e ) => {
+			e.preventDefault();
 
-	// Add AJAX event listeners to admin bar action buttons.
-	adminbar
-		.querySelectorAll( 'button.ab-item[data-action]' )
-		.forEach( ( button ) => {
-			button.addEventListener( 'click', ( e ) => {
-				e.preventDefault();
+			if ( link.classList.contains( 'disabled' ) ) {
+				return;
+			}
 
-				if ( button.classList.contains( 'disabled' ) ) {
-					return;
-				}
+			if ( isDestructive( action ) && ! isConfirmed( link ) ) {
+				return;
+			}
 
-				const action = button.dataset.action;
-
-				if ( isDestructive( action ) && ! isConfirmed( button ) ) {
-					return;
-				}
-
-				runClearAction(
-					adminbar,
-					button,
-					action,
-					button.dataset.targets
-						? button.dataset.targets.split( ',' )
-						: null
-				);
-			} );
+			runClearAction(
+				adminbar,
+				link,
+				action,
+				targets ? targets.split( ',' ) : null
+			);
 		} );
+
+		// Links only activate on Enter; menu items also on Space.
+		link.addEventListener( 'keydown', ( e ) => {
+			if ( e.key === ' ' ) {
+				e.preventDefault();
+				link.click();
+			}
+		} );
+	} );
 
 	// Refresh size on menu open (hover + keyboard/touch).
 	adminbar.addEventListener( 'mouseenter', () => refreshCacheSize() );
@@ -314,6 +306,7 @@ function refreshCacheSize( force = false ) {
 			if ( result && result.cache ) {
 				target.textContent = formatCacheSize( result.cache );
 			}
+			updateStatusIcon( result );
 		} )
 		.catch( ( error ) => {
 			// Keep the server-rendered text on failure.
@@ -325,6 +318,40 @@ function refreshCacheSize( force = false ) {
 			lastRefresh = Date.now();
 			target.classList.remove( 'is-refreshing' );
 		} );
+}
+
+// Checks that mean no page can be cached at all.
+const BROKEN_CACHE_CHECKS = [
+	'dropin_present',
+	'wp_cache_constant',
+	'storage_connected',
+];
+
+// Recommendations leave the icon alone; only critical checks change it.
+function updateStatusIcon( result ) {
+	const adminbar = document.getElementById( 'wp-admin-bar-millicache' );
+	const checks = result && result.debug && result.debug.checks;
+	if ( ! adminbar || ! Array.isArray( checks ) ) {
+		return;
+	}
+
+	const critical = checks.filter( ( check ) => check.status === 'critical' );
+
+	let status = 'ok';
+	if (
+		critical.some( ( check ) => BROKEN_CACHE_CHECKS.includes( check.id ) )
+	) {
+		status = 'error';
+	} else if ( critical.length ) {
+		status = 'warning';
+	}
+
+	adminbar.classList.remove(
+		'is-status-ok',
+		'is-status-warning',
+		'is-status-error'
+	);
+	adminbar.classList.add( `is-status-${ status }` );
 }
 
 // Mirrors Utils::get_cache_size_summary_string().

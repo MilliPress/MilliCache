@@ -1,3 +1,17 @@
+// The icon is a mask over the current colour; the node's state picks it.
+@mixin millicache-icon($name) {
+
+	.millicache-icon {
+		mask-image: url(../icons/#{$name}.svg);
+	}
+}
+
+// WordPress < 7.2 has no icon colour on the element itself; from 7.2 on,
+// core and the admin colour scheme outrank this zero-specificity fallback.
+:where(#wp-admin-bar-millicache) .millicache-icon {
+	color: rgba(240, 246, 252, 0.6);
+}
+
 #wp-admin-bar-millicache {
 	display: list-item !important;
 
@@ -13,48 +27,64 @@
 		color: inherit;
 	}
 
-	.ab-sub-wrapper {
+	.millicache-icon {
+		width: 24px;
+		height: 24px;
+		padding: 4px 0;
+		margin: 0 !important;
+		background-color: currentcolor;
+		mask: url(../icons/ok.svg) center / 24px no-repeat;
 
-		li {
-
-			&:hover {
-
-				>button.ab-item {
-					color: #72aee6;
-				}
-			}
-		}
-
-		// stylelint-disable-next-line no-descending-specificity
-		button.ab-item {
-			padding: 0 10px;
+		@media (forced-colors: active) {
+			forced-color-adjust: none;
+			background-color: CanvasText;
 		}
 	}
 
-	.ab-icon {
-		margin: 0 !important;
+	// WordPress < 7.2 only colours icon fonts on hover.
+	&:hover .millicache-icon,
+	&.hover .millicache-icon,
+	.ab-item:focus .millicache-icon {
+		color: inherit;
+	}
 
-		&::before {
-			content: "\f17d";
-			top: 2px;
-			margin: 0;
-		}
+	&.is-status-warning {
+
+		@include millicache-icon(warning);
+	}
+
+	&.is-status-error {
+
+		@include millicache-icon(error);
+	}
+
+	// Only while pointing at or focusing an item that clears entries.
+	&.is-status-ok:has(a[href*="_millicache=clear"]:is(:hover, :focus)) {
+
+		@include millicache-icon(clear);
+	}
+
+	&.flushing {
+
+		@include millicache-icon(clear);
+	}
+
+	// Outranks the hover and flushing badge, or both would show at once.
+	#wpadminbar &.is-done {
+
+		@include millicache-icon(done);
 	}
 
 	.ab-label {
 		margin: 0 5px;
-
-		&.is-success {
-			color: #4ab866;
-		}
 
 		&.is-error {
 			color: #f86368;
 		}
 	}
 
-	// stylelint-disable-next-line no-descending-specificity
-	button.ab-item.is-confirming {
+	// Outranks the colour scheme's link hover and focus colours.
+	#wpadminbar & .ab-item.is-confirming {
 		color: #f86368;
 	}
 
@@ -66,29 +96,14 @@
 		}
 	}
 
-	&:hover {
-
-		.ab-icon {
-
-			&::before {
-				content: "\f17c";
-			}
-		}
-	}
-
 	&.flushing {
 
-		// stylelint-disable-next-line no-descending-specificity
-		button.ab-item {
+		.ab-item {
 			cursor: wait;
 		}
 
-		.ab-icon {
-
-			&::before {
-				content: "\f17c";
-				animation: millicache-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-			}
+		.millicache-icon {
+			animation: millicache-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 		}
 	}
 }
@@ -98,6 +113,13 @@
 	#wp-admin-bar-millicache button.ab-item {
 		height: 46px;
 		line-height: 3.28571428;
+	}
+
+	#wp-admin-bar-millicache .millicache-icon {
+		width: 52px;
+		height: 46px;
+		padding: 0;
+		mask-size: 32px;
 	}
 }
 
