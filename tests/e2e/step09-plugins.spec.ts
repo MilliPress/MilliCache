@@ -1,6 +1,11 @@
 import { test, expect } from './setup/e2e-wp-test';
 import { FrontendPage } from './pages';
-import { runWpCliCommand, validateHeaderAfterReload, clearCache } from './utils/tools';
+import {
+    runWpCliCommand,
+    validateHeaderAfterReload,
+    clearCache,
+    deactivatePlugin,
+} from './utils/tools';
 
 test.beforeAll(async () => {
     await clearCache('*');
@@ -23,7 +28,7 @@ test.describe('Step 9: Plugins Compatibility', () => {
         });
 
         test.afterAll(async () => {
-            await runWpCliCommand('plugin deactivate woocommerce');
+            await deactivatePlugin('woocommerce');
             await runWpCliCommand(`config set MC_CACHE_IGNORE_COOKIES '[]' -- --raw`);
         });
 

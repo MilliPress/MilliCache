@@ -75,6 +75,29 @@ export async function networkActivatePlugin(slug = 'millicache') {
 }
 
 /**
+ * Deactivates a plugin on the main site and waits until it is really off.
+ *
+ * A single deactivation right after the last page view does not always
+ * stick; a plugin left active changes every test that follows.
+ * @param slug
+ */
+export async function deactivatePlugin(slug: string) {
+    for (let attempt = 0; attempt < 5; attempt++) {
+        await runWpCliCommand(`plugin deactivate ${slug}`);
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+
+        try {
+            // Exits non-zero once the plugin is inactive.
+            await runWpCliCommand(`plugin is-active ${slug}`);
+        } catch {
+            return;
+        }
+    }
+
+    throw new Error(`Plugin ${slug} is still active after deactivation.`);
+}
+
+/**
  * Network deactivates a plugin.
  * @param slug
  */
