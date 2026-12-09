@@ -54,6 +54,18 @@ declare global {
     }
 }
 
+// The headers that explain why a response was not served from the cache.
+function describeCacheHeaders(headers: Record<string, string>): string {
+    return Object.entries(headers)
+        .filter(
+            ([name]) =>
+                name.startsWith('x-millicache-') ||
+                ['set-cookie', 'cache-control', 'vary'].includes(name)
+        )
+        .map(([name, value]) => `  ${name}: ${value}`)
+        .join('\n');
+}
+
 expect.extend({
     async toBeCacheHit(response: Response) {
         const headers = response.headers();
@@ -64,7 +76,7 @@ expect.extend({
             message: () =>
                 pass
                     ? `Expected response not to be a cache hit, but it was`
-                    : `Expected response to be a cache hit, but got "${status || 'no status header'}"`,
+                    : `Expected response to be a cache hit, but got "${status || 'no status header'}"\n${describeCacheHeaders(headers)}`,
             pass,
             name: 'toBeCacheHit',
             expected: 'hit',
