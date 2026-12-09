@@ -8,6 +8,11 @@ menu_order: 30
 
 ## [1.9.0](https://github.com/MilliPress/MilliCache/compare/v1.8.3...v1.9.0) (2026-12-09)
 
+<!-- mc:auto sha=dfdbecd68c03 -->
+The headline change is a redesigned toolbar icon that reflects the cache's live state. The icon — a storage cylinder with a small badge — shows a bolt while the cache is running, a warning when something needs attention, and an error mark when no pages can be cached. Hovering over a clear action swaps the badge to a minus, and once the cache is cleared it switches to a check. The clear actions in the submenu are plain links again, so they inherit the correct colours from WordPress 7.2 and your chosen admin colour scheme. The Clear and Expire commands in the Command Palette also gain icons from the same family, and add-ons can use them for their own commands.
+
+Three fixes ship alongside that. Scheduler, cron, and other CLI processes that run outside a web request now correctly load the per-host settings — previously they booted on defaults, which made cache clears and edge purges silent no-ops. The settings screen no longer uses the Animate component that WordPress 7.2 deprecates, so the browser console is quiet again. And `wp millicache config set` and `config import` now reject values that do not match their field's pattern rather than saving them silently.
+<!-- /mc:auto -->
 
 ### Features
 
