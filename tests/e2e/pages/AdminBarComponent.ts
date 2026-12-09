@@ -14,9 +14,9 @@ export class AdminBarComponent {
         adminBar: '#wpadminbar',
         millicacheMenu: '#wp-admin-bar-millicache',
         rootButton: '#wp-admin-bar-millicache > button.ab-item',
-        clearButton: '#wp-admin-bar-millicache-clear button.ab-item',
+        clearButton: '#wp-admin-bar-millicache-clear a.ab-item',
         clearCurrentButton:
-            '#wp-admin-bar-millicache_clear_current button.ab-item',
+            '#wp-admin-bar-millicache_clear_current a.ab-item',
         commandPalette: '.commands-command-menu',
         commandPaletteInput: '.commands-command-menu input',
         commandPaletteItem: '.commands-command-menu [cmdk-item]',

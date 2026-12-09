@@ -9,6 +9,7 @@
     "MC_CACHE_TTL": 5,
     "MC_STORAGE_DB": 1,
     "WP_CACHE": true,
+    "WP_MEMORY_LIMIT": "512M",
     "WP_DEBUG": true,
     "WP_DEBUG_DISPLAY": true,
     "PERFLAB_DISABLE_OBJECT_CACHE_DROPIN": false
