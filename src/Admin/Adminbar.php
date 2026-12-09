@@ -263,7 +263,7 @@ final class Adminbar {
 	 * every page load. The toolbar script refines this from the full status
 	 * once the menu is opened.
 	 *
-	 * @since 1.9.0
+	 * @since 1.8.4
 	 * @access private
 	 *
 	 * @return string 'ok' or 'error'.
