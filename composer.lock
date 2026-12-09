@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "803bc8b44d1f05afdbc558e7b9edb60a",
+    "content-hash": "9bbef2e82be28f3babaddf4388046814",
     "packages": [
         {
             "name": "millipress/millibase",
-            "version": "v2.11.1",
+            "version": "v2.11.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/MilliPress/MilliBase.git",
-                "reference": "444cd1db6870732449ecaa6113fd92b09db020a6"
+                "reference": "2cd140f7c38853051f5c83ad15de29eeeedfc588"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/MilliPress/MilliBase/zipball/444cd1db6870732449ecaa6113fd92b09db020a6",
-                "reference": "444cd1db6870732449ecaa6113fd92b09db020a6",
+                "url": "https://api.github.com/repos/MilliPress/MilliBase/zipball/2cd140f7c38853051f5c83ad15de29eeeedfc588",
+                "reference": "2cd140f7c38853051f5c83ad15de29eeeedfc588",
                 "shasum": ""
             },
             "require": {
@@ -73,10 +73,10 @@
             "description": "Declarative WordPress settings framework. Define your settings page in PHP arrays — sections, fields, tabs, validation — and get a React UI automatically.",
             "support": {
                 "issues": "https://github.com/MilliPress/MilliBase/issues",
-                "source": "https://github.com/MilliPress/MilliBase/tree/v2.11.1"
+                "source": "https://github.com/MilliPress/MilliBase/tree/v2.11.3"
             },
-            "time": "2026-11-27T15:17:42+00:00",
-            "published-time": "2026-11-27T15:17:57+00:00"
+            "time": "2026-12-09T19:43:46+00:00",
+            "published-time": "2026-12-09T19:44:06+00:00"
         },
         {
             "name": "millipress/millirules",
