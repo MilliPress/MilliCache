@@ -3,9 +3,21 @@
 
 	.cache-count {
 
+		// The icon is a mask over core's icon colour; core's padding stays, so
+		// the gap to the label follows the WordPress version.
 		a::before,
 		span::before {
-			content: "\f17e";
+			content: "";
+			box-sizing: content-box;
+			width: 20px;
+			height: 20px;
+			background-color: currentcolor;
+			mask: url(../icons/ok.svg) content-box center / 20px no-repeat;
+
+			@media (forced-colors: active) {
+				forced-color-adjust: none;
+				background-color: CanvasText;
+			}
 		}
 	}
 }
