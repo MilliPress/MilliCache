@@ -6,6 +6,14 @@ menu_order: 30
 
 # Changelog
 
+## [1.8.5](https://github.com/MilliPress/MilliCache/compare/v1.8.4...v1.8.5) (2026-12-14)
+
+
+### Bug Fixes
+
+* **dashboard:** show the new MilliCache icon next to the cache size in At a Glance ([7784dc0](https://github.com/MilliPress/MilliCache/commit/7784dc084bc9d5a777004c53c4ad3a141e88a05e))
+* **icons:** let the MilliCache icons take the text colour wherever an add-on places them ([26a3f39](https://github.com/MilliPress/MilliCache/commit/26a3f393e6884fddbd4492329955d5c5cc37ea90))
+
 ## [1.8.4](https://github.com/MilliPress/MilliCache/compare/v1.8.3...v1.8.4) (2026-12-09)
 
 <!-- mc:auto sha=64a32ede9af5 -->
