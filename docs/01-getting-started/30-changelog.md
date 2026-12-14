@@ -8,6 +8,9 @@ menu_order: 30
 
 ## [1.8.5](https://github.com/MilliPress/MilliCache/compare/v1.8.4...v1.8.5) (2026-12-14)
 
+<!-- mc:auto sha=c0444936cf48 -->
+This release brings two small visual polish fixes: the MilliCache icon now appears next to the cache size in the WordPress Dashboard's At a Glance widget, and MilliCache icons will correctly inherit the text colour of wherever they are placed in the admin UI.
+<!-- /mc:auto -->
 
 ### Bug Fixes
 
